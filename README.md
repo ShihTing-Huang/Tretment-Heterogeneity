@@ -36,9 +36,8 @@ sized blocks, each containing 100 covariates.
 The covariance matrix has a block-diagonal structure:
 
 $$
-\boldsymbol{\Sigma}
-=
-\operatorname{diag}
+\boldsymbol{\Sigma} =
+\mathrm{diag}
 \left(
 \boldsymbol{\Sigma}_1,
 \boldsymbol{\Sigma}_2,
@@ -51,8 +50,7 @@ Within each block, the covariance matrix follows a
 first-order autoregressive (AR(1)) correlation structure:
 
 $$
-(\boldsymbol{\Sigma}_b)_{jk}
-=
+(\boldsymbol{\Sigma}_b)_{jk}=
 \rho^{|j-k|},
 \quad j,k=1,\ldots,100,
 \quad b=1,\ldots,20.
