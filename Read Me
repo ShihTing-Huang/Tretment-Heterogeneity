@@ -1,55 +1,59 @@
-# Euclidean Distance Ridge Estimator
+# Treatment Heterogeneity
 
-This repository provides the data and implementations of the methods described in [Sparse Group-Weighted Adaptive Lasso for
-Prognostic and Predictive Biomarker Selection in
-High-Dimensional Survival Analysis](https://arxiv.org/abs/1909.10635).
+## Overview
 
-# Usage 
+This repository contains R code for identifying prognostic and predictive biomarkers and estimating heterogeneous treatment effects in high-dimensional survival analysis.
 
-The file `PAV.md` contains a function `PAVedr` to select a tuning parameter within a set of tuning parameters for ridge regression that minimizes the prediction error for an specific individual covariate. The aforementioned paper contains detailed descriptions of these methods.
+The code accompanies the manuscript:
 
+**Sparse Group-Weighted Adaptive Lasso for Prognostic and Predictive Biomarker Selection in High-Dimensional Survival Analysis**
 
-# Simulations
+## Simulation Studies
 
-We provide an example code in `SimulationStudy.md` for a comparison of averaged individual prediction errors with 10-fold cross-validation. Developed for `R 3.6.1`.
+Four simulation scenarios are considered, with a sample size of 1,000 and 2,000 covariates.
 
-# Real Data Analyses
+| Scenario | Prognostic | Predictive | Overlap | Correlation |
+|---|---:|---:|---:|---:|
+| 1 | 10 | 10 | 0 | Independent |
+| 2 | 15 | 15 | 5 | Independent |
+| 3 | 10 | 10 | 0 | AR(1), ρ = 0.7 |
+| 4 | 15 | 15 | 5 | AR(1), ρ = 0.7 |
 
-**Kidney Transplant Data Analysis :**
+Note: AR(1) means first-order autoregressive correlation structure
 
-The processed data is in `personalized_medicine/data/E-GEOD-33070_clinical.RData`, 
-`personalized_medicine/data/E-GEOD-33070_gene.RData`, and 
-`personalized_medicine/data/index_for_parameters.RData`, which are preprocessed by Kristoffer Herland Hellton and Shih-Ting Huang. The original raw kidney transplant data was collected and provided by [Expression Levels of Obesity-Related Genes Are Associated with Weight Change in Kidney Transplant Recipients](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0059962). The programs for our statistical analysis is in RealDataAnalysis.md.
+## Repository Contents
 
-# Repository Authors 
+- `Simulation/`: R scripts for simulation studies and performance evaluation.
+- `LICENSE`: Software licensing information.
+- `README.md`: Repository documentation.
 
-* Shih-Ting Huang, Ph.D. Assistant Professor in Department of Bioinformatics and Biostatistics, University of Louisville
+## Software Requirements
 
-* Michael Sekula, Ph.D. Assistant Professor in Department of Bioinformatics and Biostatistics, University of Louisville
+The simulation studies are implemented in R. Core packages can be installed using:
 
-* Maiying Kong, Ph.D. Assistant Professor in Department of Bioinformatics and Biostatistics, University of Louisville
+```r
+install.packages(c("glmnet", "survival", "Hmisc", "SGL", "MASS"))
+```
 
+## Performance Measures
 
+- Concordance index (C-index)
+- True positive rate (TPR)
+- False positive rate (FPR)
+- Treatment recommendation accuracy
 
-# Other files
+## Citation
 
-**RidgeCv.md** : K-fold cross-validation for ridge regression.
+If you use the code in this repository, please cite the accompanying manuscript.
 
-**RidgeEstimator.md** : Computing ridge estimator.
+## Contact
 
-## Supported Languages and platforms
+Shih-Ting Huang, Ph.D.  
+Department of Bioinformatics and Biostatistics  
+University of Louisville
 
-All of the codes in this repository are written in R and supports all plarforms which are
- supported by R itself.
+ORCID: 0000-0002-2381-7115
 
-## Dependencies
+## License
 
-This repository does not depend on any R libraries or external sources.
-
-## Licensing
-
-The HDIM package is licensed under the MIT license. To
-view the MIT license please consult `LICENSE.txt`.
-
-## References
-[Tuning parameter calibration for prediction in personalized medicine](https://arxiv.org/abs/1909.10635)
+This repository is distributed under the MIT License.
