@@ -19,7 +19,53 @@ Four simulation scenarios are considered, with a sample size of 1,000 and 2,000 
 | 3 | 10 | 10 | 0 | AR(1), ρ = 0.7 |
 | 4 | 15 | 15 | 5 | AR(1), ρ = 0.7 |
 
-Note: AR(1) means first-order autoregressive correlation structure
+### Correlation Structure
+
+The covariates are generated from a multivariate normal 
+distribution,
+
+$$
+\mathbf{x}_i \sim N_p(\mathbf{0},\boldsymbol{\Sigma}),
+\quad i=1,\ldots,n,
+$$
+
+where $p=2000$ and the covariance matrix 
+$\boldsymbol{\Sigma}$ is partitioned into 20 equally 
+sized blocks, each containing 100 covariates.
+
+The covariance matrix has a block-diagonal structure:
+
+$$
+\boldsymbol{\Sigma}
+=
+\operatorname{diag}
+\left(
+\boldsymbol{\Sigma}_1,
+\boldsymbol{\Sigma}_2,
+\ldots,
+\boldsymbol{\Sigma}_{20}
+\right).
+$$
+
+Within each block, the covariance matrix follows a 
+first-order autoregressive (AR(1)) correlation structure:
+
+$$
+(\boldsymbol{\Sigma}_b)_{jk}
+=
+\rho^{|j-k|},
+\quad j,k=1,\ldots,100,
+\quad b=1,\ldots,20.
+$$
+
+We consider two correlation settings:
+
+- **Independent:** $\rho=0$.
+- **Correlated:** $\rho=0.7$.
+
+Covariates within the same block are correlated according 
+to the AR(1) structure, whereas covariates belonging to 
+different blocks are independent.
 
 ## Repository Contents
 
