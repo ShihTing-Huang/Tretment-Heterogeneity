@@ -67,7 +67,7 @@ different blocks are independent.
 
 ## Repository Contents
 
-- `Simulation/`: R scripts for simulation studies and performance evaluation.
+- `Simulation.R`: R scripts for simulation studies and performance evaluation.
 - `LICENSE`: Software licensing information.
 - `README.md`: Repository documentation.
 
@@ -93,10 +93,19 @@ If you use the code in this repository, please cite the accompanying manuscript.
 ## Contact
 
 Shih-Ting Huang, Ph.D.  
+Assistant Professsor
 Department of Bioinformatics and Biostatistics  
 University of Louisville
 
-ORCID: 0000-0002-2381-7115
+Michael Sekula, Ph.D. 
+Assistant Professsor
+Department of Bioinformatics and Biostatistics  
+University of Louisville
+
+Maiying Kong, Ph.D. 
+Professor
+Department of Bioinformatics and Biostatistics  
+University of Louisville
 
 ## License
 
